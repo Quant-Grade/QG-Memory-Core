@@ -1,0 +1,68 @@
+[
+  {
+    "title": "Staged correction",
+    "expected": "Finish publication",
+    "input": {
+      "base": 7,
+      "pending": 8,
+      "current": 7,
+      "indexed": 7,
+      "checkpoint": 21
+    }
+  },
+  {
+    "title": "Stale index",
+    "expected": "Rebuild index",
+    "input": {
+      "base": 7,
+      "pending": 8,
+      "current": 8,
+      "indexed": 7,
+      "checkpoint": 21
+    }
+  },
+  {
+    "title": "Competing revision",
+    "expected": "Keep competing edit",
+    "input": {
+      "base": 7,
+      "pending": 8,
+      "current": 9,
+      "indexed": 7,
+      "checkpoint": 21
+    }
+  },
+  {
+    "title": "Reconciled",
+    "expected": "Ready to read",
+    "input": {
+      "base": 7,
+      "pending": 8,
+      "current": 8,
+      "indexed": 8,
+      "checkpoint": 21
+    }
+  },
+  {
+    "title": "Newer checkpoint",
+    "expected": "Ready to read",
+    "input": {
+      "base": 7,
+      "pending": 8,
+      "current": 8,
+      "indexed": 8,
+      "checkpoint": 25
+    }
+  },
+  {
+    "title": "Index ahead",
+    "expected": "Rebuild index",
+    "input": {
+      "base": 7,
+      "pending": 8,
+      "current": 8,
+      "indexed": 9,
+      "checkpoint": 21
+    }
+  }
+]
