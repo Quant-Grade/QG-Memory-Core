@@ -2,7 +2,7 @@
 
 [Quant-Grade](https://github.com/Quant-Grade)  /  [Field guide](https://github.com/Quant-Grade/Quant-Grade/blob/main/projects/README.md)  /  Knowledge infrastructure
 
-I built Memory Core around two independent questions. Which document is current, and where did the previous session leave the job? A document correction can change the first answer without moving the second.
+A correction reaches the document store just before a crash. Search still finds yesterday’s text. I built Memory Core to recover the current document without moving the assignment past its last accepted step.
 
 [**Download the offline demo**](https://raw.githubusercontent.com/Quant-Grade/QG-Memory-Core/main/demo.html) · [Project ZIP](https://github.com/Quant-Grade/QG-Memory-Core/archive/refs/heads/main.zip) · [Engineering notes](https://github.com/Quant-Grade/Quant-Grade/blob/main/projects/memory-ready.md)
 
@@ -10,11 +10,9 @@ I built Memory Core around two independent questions. Which document is current,
 
 Search is a derived view. If publication succeeds and indexing stops, the original record is the recovery point. Mission progress lives in its own checkpoint.
 
-![Correction → Revision → Index → Retrieval. Revision saved. Index behind. Rebuild search view.](docs/decision.svg)
+![Document versions 7, 8 and 9 require different recovery actions with the same index and task checkpoint.](docs/decision.svg)
 
-**Local retrieval and recovery design · revision model.** The design notes describe the wider project. The public exercise isolates one behavior with sample data. Operational inputs and the wider implementation stay private.
-
-The local document store accepts a correction as a new revision. Readers can ask for the current view or examine history. The assignment has a separate checkpoint. Changing a paragraph in the knowledge base should never advance the assignment that happens to mention it.
+In the synthetic recovery cases, a writer planned revision 8 against revision 7. Finding revision 9 means someone else got there first. The sample models the choice of recovery action without touching a real store.
 
 ## The gap between two writes
 
@@ -35,9 +33,9 @@ If the store is still at the original version, the operation may be eligible to 
 
 The source includes separate health, synchronization, search and resume paths. The documented watcher can be stale after 180 seconds. A successful search can still return yesterday’s indexed passage. For a time-sensitive question, inspect the source revision and the last successful ingestion independently.
 
-## Try the public edition
+## Recover a staged edit
 
-Save [demo.html](demo.html) with **Download raw file** and open it locally. The browser compares 6 synthetic scenarios evaluated by the [Python model](demo.py). Use **Inspect the sample input** to see the values behind each decision.
+Save [demo.html](demo.html) with **Download raw file** and open it locally. Choose **Inspect the sample input** to compare the saved cases with the [Python exercise](demo.py).
 
 ![Staged correction — Finish publication](art/first.svg)
 
@@ -56,7 +54,7 @@ Move from a staged correction to a stale index. Then introduce a competing revis
 
 Revision numbers stand in for immutable documents. The recovery plan is read-only and operates on sample state.
 
-**Look closer.** Hold the checkpoint still and advance the document. Rebuild a stale index only after checking whether another writer has already published a different revision.
+Hold the checkpoint still and advance the document. Rebuild a stale index only after checking whether another writer has already published a different revision.
 
 ### Run locally
 
